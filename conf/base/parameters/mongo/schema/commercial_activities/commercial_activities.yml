@@ -1,0 +1,330 @@
+ads:
+- metadata: {}
+  name: _id
+  nullable: true
+  type: string
+- metadata: {}
+  name: ads_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: country
+  nullable: true
+  type: string
+- metadata: {}
+  name: created_at
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: created_by
+  nullable: true
+  type: string
+- metadata: {}
+  name: name_profile
+  nullable: true
+  type: string
+- metadata: {}
+  name: date_profile
+  nullable: true
+  type: string
+- metadata: {}
+  name: description
+  nullable: true
+  type: string
+- metadata: {}
+  name: old
+  nullable: true
+  type: boolean
+- metadata: {}
+  name: destination
+  nullable: true
+  type:
+    fields:
+    - metadata: {}
+      name: page
+      nullable: true
+      type: string
+    - metadata: {}
+      name: material
+      nullable: true
+      type:
+        fields:
+        - metadata: {}
+          name: sku
+          nullable: true
+          type: string
+        - metadata: {}
+          name: materialgroup
+          nullable: true
+          type: string
+        - metadata: {}
+          name: description
+          nullable: true
+          type: string
+        type: struct
+    type: struct
+- metadata: {}
+  name: end_date
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: image_url
+  nullable: true
+  type: string
+- metadata: {}
+  name: location
+  nullable: true
+  type:
+    containsNull: true
+    elementType:
+      fields:
+      - metadata: {}
+        name: page
+        nullable: true
+        type: string
+      - metadata: {}
+        name: position
+        nullable: true
+        type:
+          containsNull: true
+          elementType: string
+          type: array
+      - metadata: {}
+        name: material
+        nullable: true
+        type: string
+      type: struct
+    type: array
+- metadata: {}
+  name: offices
+  nullable: true
+  type:
+    containsNull: true
+    elementType:
+      fields:
+      - metadata: {}
+        name: country
+        nullable: true
+        type: string
+      - metadata: {}
+        name: salesname
+        nullable: true
+        type: string
+      - metadata: {}
+        name: salesoffice
+        nullable: true
+        type: string
+      type: struct
+    type: array
+- metadata: {}
+  name: orientation
+  nullable: true
+  type: string
+- metadata: {}
+  name: priority
+  nullable: true
+  type: string
+- metadata: {}
+  name: slug
+  nullable: true
+  type: string
+- metadata: {}
+  name: start_date
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: status
+  nullable: true
+  type: string
+- metadata: {}
+  name: text_button
+  nullable: true
+  type: string
+- metadata: {}
+  name: time_limit_seconds
+  nullable: true
+  type: integer
+- metadata: {}
+  name: title
+  nullable: true
+  type: string
+- metadata: {}
+  name: track_analytic
+  nullable: true
+  type: string
+- metadata: {}
+  name: type
+  nullable: true
+  type: string
+- metadata: {}
+  name: updated_at
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: updated_by
+  nullable: true
+  type: string
+- metadata: {}
+  name: url_file_clients
+  nullable: true
+  type: string
+
+challenges-config:
+- metadata: {}
+  name: _id 
+  nullable: true
+  type: string
+- metadata: {}
+  name: attachment_file_url
+  nullable: true
+  type: string
+- metadata: {}
+  name: challenge_type
+  nullable: true 
+  type: string
+- metadata: {}
+  name: client_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: collaborators_group
+  nullable: true
+  type: string
+- metadata: {}
+  name: country
+  nullable: true
+  type: string
+- metadata: {}
+  name: created_at
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: date_profile
+  nullable: true
+  type: string
+- metadata: {}
+  name: description
+  nullable: true
+  type: string
+- metadata: {} 
+  name: expiration_date
+  nullable: true
+  type: string
+- metadata: {}
+  name: goal_boxes
+  nullable: true 
+  type: double
+- metadata: {}
+  name: limit_clients
+  nullable: true
+  type: string
+- metadata: {}
+  name: name_file_group_clients
+  nullable: true
+  type: string
+- metadata: {}
+  name: name_profile
+  nullable: true
+  type: string
+- metadata: {}
+  name: priority
+  nullable: true
+  type: long
+- metadata: {}
+  name: reward
+  nullable: true
+  type: long
+- metadata: {}
+  name: segment_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: skus
+  nullable: true
+  type:
+    containsNull: true
+    elementType:
+      fields:
+        - metadata: {}
+          name: id
+          nullable: true
+          type: string
+        - metadata: {}
+          name: title 
+          nullable: true
+          type: string
+      type: struct
+    type: array
+- metadata: {}
+  name: start_date
+  nullable: true
+  type: string
+- metadata: {}
+  name: status
+  nullable: true
+  type: string
+- metadata: {}
+  name: target
+  nullable: true
+  type: array
+  elementType: string
+- metadata: {}
+  name: title
+  nullable: true
+  type: string
+- metadata: {}
+  name: type_asignation
+  nullable: true
+  type: string
+- metadata: {}
+  name: updated_at
+  nullable: true
+  type: timestamp
+- metadata: {}
+  name: url_file_clients
+  nullable: true
+  type: string
+- metadata: {}
+  name: url_link
+  nullable: true
+  type: string
+- metadata: {}
+  name: user_created
+  nullable: true
+  type: string
+- metadata: {}
+  name: number_times_available
+  nullable: true
+  type: integer
+- metadata: {}
+  name: offices
+  nullable: true
+  type:
+    containsNull: true
+    elementType: string
+    type: array    
+- metadata: {}
+  name: steps
+  nullable: true
+  type:
+    containsNull: true
+    elementType:
+      fields:
+        - metadata: {}
+          name: step_type
+          nullable: true
+          type: string
+        - metadata: {}
+          name: position 
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: description 
+          nullable: true
+          type: string
+        - metadata: {}
+          name: mandatory 
+          nullable: true
+          type: boolean
+      type: struct
+    type: array

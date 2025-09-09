@@ -1,0 +1,1009 @@
+env: dev
+country_cd: gt
+docs_remote: "git@github.com:data-docs.git"
+country_inventario_venta: ["gt", "pe", "ec", "jm", "sv"]
+
+country_language_map:
+  jm: en
+
+invoice_min_date_str: ""
+ads_date_str: ""
+
+kafka_suffix:
+  qa: -qa
+
+kafka:
+  topics:
+    yalo_pre_order_created: yalo-pre-order-created${oc.select:kafka_suffix.${env},''}
+    loyalty_points_updated: loyalty-points-updated${oc.select:kafka_suffix.${env},''}
+    event_pre_history_enrich: event-pre-history-enrich${oc.select:kafka_suffix.${env},''}
+    sender_yalo: sender-yalo-created${oc.select:kafka_suffix.${env},''}
+    report_worker: report-worker-created${oc.select:kafka_suffix.${env},''}
+    derivation_yalo_created: derivation-yalo-created${oc.select:kafka_suffix.${env},''}
+    derivation_webview_created: derivation-webview-created${oc.select:kafka_suffix.${env},''}
+    generic_wrong_validation: generic-wrong-validation${oc.select:kafka_suffix.${env},''}
+
+dls:
+  env: ${env}
+
+  # actual data lake storage accounts
+  data:
+    env: ${env}
+    containers:
+      dls_data: dls-data
+      dls_data_topics: dls-fs-dat-confluent
+      ads: documents
+      loyalty: lealtad
+    storage_account: dls0dat0data0lake${oc.select:dls.data.suffix.${.env},''}
+    suffix:
+      prd: 0prd
+  ads:
+    containers:
+      ads: documents
+    storage_account: api0document0${env}
+
+  # to be deprecated
+  containers:
+    dls_data: dls-data
+    dls-data-topics: dls-fs-dat-confluent
+    ads: documents
+    loyalty: lealtad
+    ruta_100: ruta100
+    ordenes_cadena: ordenes0cadena0
+    export: export
+    process: process
+    location_cold_machine_files: external-files
+    location_cold_machine_wellington: wellington
+
+  capullo:
+    env: ${env}
+    containers:
+      entrega: entrega
+      atomic_task: atomic-task
+    storage_account: dls0capullo0preventa0${env}
+
+  storage_account: dls0dat0data0lake${oc.select:dls.suffix.${.env},''}
+  storage_account_ads: api0document0${env}
+  ruta_100_secret: RUTA100-BLOB-STORAGE-KEY
+  ordenes_cadena_secret: ORDENES-CADENA-STORAGE-KEY
+  suffix:
+    prd: 0prd
+  dls_uri: abfss://${.containers.dls_data}@${.storage_account}.dfs.core.windows.net/
+  dl_uri_loyalty_members: abfss://${.containers.loyalty}@${.storage_account}.dfs.core.windows.net/${path_to_file_members}
+  dl_uri_loyalty: abfss://${.containers.loyalty}@${.storage_account}.dfs.core.windows.net/${path_to_file_rules}
+  dl_uri_loyalty_agencies: abfss://${.containers.loyalty}@${.storage_account}.dfs.core.windows.net/${path_to_file_agencies}
+  dls_uri_audit: abfss://${.containers.dls-data-topics}@${.storage_account}.dfs.core.windows.net/topics/audit-report-created
+  dls_uri_history: abfss://${.containers.dls-data-topics}@${.storage_account}.dfs.core.windows.net/topics/event-pre-history-enrich
+  dl_nps_parameters: abfss://${.containers.dls_data}@${.storage_account}.dfs.core.windows.net/commercial_${dls.env}/nps_data
+  dl_uri_oneclick_nps_to_send: abfss://${.containers.dls_data}@${.storage_account}.dfs.core.windows.net/commercial_${dls.env}/nps_data/to_send/one_click/${country_cd}
+  dl_uri_nps_to_send: abfss://${.containers.dls_data}@${.storage_account}.dfs.core.windows.net/commercial_${dls.env}/nps_data/to_send
+  dls_uri_ads: abfss://${.containers.ads}@${.storage_account_ads}.dfs.core.windows.net/
+  dls_uri_utilizacion: abfss://${.containers.dls_data}@${.storage_account}.dfs.core.windows.net/bronze/files-ext/tipo_utilizacion
+  dls_uri_amplitude: abfss://${.containers.export}@${.storage_account}.dfs.core.windows.net/amplitude/export/690988
+  dls_uri_process: abfss://${.containers.process}@${.storage_account}.dfs.core.windows.net/amplitude/
+  dls_battle_uri: "abfss://${.capullo.containers.atomic_task}@${.capullo.storage_account}.dfs.core.windows.net/customers_battles/"
+  dls_uri_files_cold_machine: abfss://${.containers.location_cold_machine_files}@dls0dat0data0lake.dfs.core.windows.net/
+  dls_uri_files_cold_machine_wellington: abfss://${.containers.location_cold_machine_wellington}@dls0dat0data0lake.dfs.core.windows.net/
+
+integrations_catalog: integrations_${dls.env}
+silver_catalog: silver_${dls.env}
+mongo_catalog: mongo_sync_${dls.env}
+
+silver:
+  datalake:
+    container_name: ${dls.data.containers.dls_data}
+    storage_account_name: ${dls.data.storage_account}
+    docs_remote: ${docs_remote}
+
+  tables:
+    battles_compact: ${integrations_catalog}.m5_digital.batallas_compacto
+    battles_exploded: ${integrations_catalog}.m5_digital.batallas_explosionado
+    engine_prices: ${integrations_catalog}.m5_digital.precios_cliente_centralizado
+    engine_prices_historic: ${integrations_catalog}.m5_digital.precios_cliente_centralizado_historico
+    # Esta tabla contiene tarificación centralizada de clientes / se usa para almacenar datos de precios centralizados para clientes #
+    engine_taxes: ${integrations_catalog}.m5_digital.impuestos_cliente_centralizado
+    # Esta tabla contiene impuestos por clientes / se usa para asignar impuesto para cada cliente #
+    price_tax_pr: ${integrations_catalog}.m5_digital.precios_impuesto_cliente_pr
+    price_tax_jm: ${integrations_catalog}.m5_digital.precios_impuesto_cliente_jm
+    # Esta tabla contiene datos de impuestos para cliente PR / se usa para ver impuestos a solicitudes de productos PR #
+    portfolio: ${integrations_catalog}.m5_digital.portafolio
+    # Esta tabla contiene portafolio a nivel oficina de venta / se usa para ver portafolio #
+    presales_offices: ${integrations_catalog}.m5_digital.oficinas_preventa
+    # Esta tabla contiene datos sobre oficinas de preventas / se usa para almacenar y administraro datos de oficinas preventa #
+    config_price: fivetran.capullo_preventa.config_preventa_condicion_precio
+    # Esta tabla contiene configuraciones de precios preventa / se usa para administrar datos de configuracion de condiciones para precios preventa # (ultimo uso 13/11/2024)
+    list_price: ${integrations_catalog}.m5_digital.list_price
+    # Esta tabla contiene lista de precios / se usa para revisar precio por material #
+    discount_promotions: commercial_${dls.env}.pricing_private.engine_promotions_discount
+    # Esta tabla contiene descuento y promoción / se usa para ver descuento de promoción a cliente #
+    loyalty_members: ${integrations_catalog}.m5_digital.loyalty_members
+    # Esta tabla contiene datos de miembros de programa de fidelización / se usa para almacenar datos de miembros de progama de fidelización #
+    loyalty_members_yumpii: ${integrations_catalog}.m5_digital.loyalty_members_yumpii_${country_cd}
+    # Esta tabla contiene datos de miembros del programa de fidelización segmento Yumpii / se usa para almacenar datos de miembros de programa de fidelización Yumpii #
+    loyalty_terms_conditions: ${integrations_catalog}.m5_digital.loyalty_terms_conditions
+    # Esta tabla contiene información de términos y condiciones de programa de fidelización / se usa para almacenar datos de términos y condiciones #
+    bonus_discounts: ${integrations_catalog}.m5_digital.bonus_discounts
+    # Esta tabla contiene datos de descuentos / se usa para almacenar descuentos por pais #
+    bonus_centralizado: ${integrations_catalog}.m5_digital.bonus_centralizado
+    # Esta tabla contiene datos de bonos y promociones centralizadas / se usa para almacenar y administrar promociones y bonos centralizados #
+    bonus_centralizado_por_canal: integrations_${env}.m5_digital.bonus_centralizado_por_canal
+    # Esta tabla contiene datos de bonos y promociones centralizadas por pais y canal / se usa para almacenar y administrar promociones y bonos centralizados #
+    descuentos_centralizado: ${integrations_catalog}.m5_digital.descuentos_centralizado
+    # Esta tabla contiene datos de descuentos / se usa para almacenar datos de descuentos por pais #
+    portfolio_centralizado: ${integrations_catalog}.m5_digital.portfolio_centralizado
+    # Esta tabla contiene datos de productos / se usa para almacenar datos de portafolio por país #
+    combo_centralizado: ${integrations_catalog}.m5_digital.portfolio_combos_cliente_centralizado
+    # Esta tabla contiene datos de combos (portafolio) / se usa para almacenar datos de combo por pais #
+    motivos_mpt: ${integrations_catalog}.m5_digital.config_motivos_mpt
+    # Esta tabla contiene configuraciones para diversos motivos en ciertas operaciones / se usa para almacenar datos de configuración para diversas operaciones #
+    motivos_pedido: ${integrations_catalog}.m5_digital.config_motivos_pedidos
+    # Esta tabla contiene datos sobre el tipo de pedido / se usa para ver motivo de pedido #
+    credits: ${integrations_catalog}.m5_digital.creditos_${country_cd}
+    # Esta tabla contiene datos relacionados con créditos / se usa para almacenar datos relacionados con créditos de clientes #
+    active_routes_base: ${integrations_catalog}.capullo_private.rutas_activas_${country_cd}
+    # Esta tabla contiene datos de rutas / se usa para ver ruta de cada supervisor #
+    active_routes: ${integrations_catalog}.m5_digital.rutas_activas_${country_cd}
+    # Esta tabla contiene datos de rutas / se usa para ver ruta de cada supervisor #
+    invoices: ${integrations_catalog}.m5_digital.invoices_${country_cd}
+    # Esta tabla contiene datos de facturas / se usa para almacenar y administrar datos de facturas #
+    phones_blacklist: ${integrations_catalog}.m5_digital.phones_blacklist
+    # Esta tabla contiene números telefonicos en blacklist / se usa para administrar y rastrear números de teléfono bloqueados #
+    control_table_cron_derivation: ${integrations_catalog}.m5_digital.control_cron_derivation_${country_cd}
+    # Esta tabla contiene datos de control y seguimiento para trabajos cron / se usa para almacenar datos de la ejecucipon de trabajos cron #
+    derivation: ${integrations_catalog}.m5_digital.ruta100_mongo_derivation
+    # Esta tabla contiene datos de rutas de clientes ruta100 / se usa para almacenar datos de ruta de clientes ruta100 #
+    invoices_mongo: ${integrations_catalog}.m5_digital.invoices_mongo_${country_cd}
+    # Esta tabla contiene datos relacionados con facturas /  se usa para almacenar datos de facturas # (ultimo uso 09/12/2024)
+    portfolio_yumpii_b2c: ${integrations_catalog}.m5_digital.portfolio_yumpii_b2c_${country_cd}
+    # Esta tabla contiene datos de portafolio Yumpii b2c / se usa para almacenar y administrar portafolio de productos #
+    notification_log: ${integrations_catalog}.m5_digital.ruta100_provider_notification_log
+    # Esta tabla contiene datos de clientes Ruta100 no visitados por CBC y se usa para ofrecer portafolio #
+    client: ${integrations_catalog}.m5_digital.mongo_data_client
+    # Esta tabla contiene datos de clientes / se usa para almacenar y administrar datos de clientes #
+    phones: ${integrations_catalog}.m5_digital.mongo_data_phones
+    # Esta tabla contiene números telefónicos de clientes / se usa para almacenar números telefónicos de clientes #
+    maestro_clientes: ${silver_catalog}.cbc_master.maestro_cliente_${country_cd}
+    maestro_clientes_consolidado: ${silver_catalog}.cbc_master.maestro_cliente
+    # Esta tabla contiene datos de clientes / se usa para almacenar y administrar datos integrales de clientes #
+    maestro_materiales: ${silver_catalog}.cbc_master.maestro_materiales
+    # Esta tabla contiene el ingreso de materiales y se usa para detallar la información de materiales ingresados #
+    maestro_materiales_bloqueo: ${silver_catalog}.cbc_master.maestro_materiales_bloqueo
+    # Esta tabla contiene estado de materiales ingresados / se usa para identificar el motivo de bloqueo #
+    historic_bonus: ${silver_catalog}.delivery.historic_bonus
+    # Esta tabla contiene el historial de despacho programado de bonificaciones
+    composicion_combos: ${silver_catalog}.facturacion.composicion_combos_${country_cd}
+    # Esta tabla contiene las relaciones de SKUs que componen los combos por país
+    historico_precios_legacy: ${silver_catalog}.facturacion.historico_precios_legacy
+    # Esta tabla contiene un historico de precios promedio por país, oficina, día y material calculado en base al maestro de facturación antiguo.
+    pedidos_integrado: ${silver_catalog}.sap_integration.detalle_pedidos
+    # Esta tabla contiene los pedidos realizados para un país, optimizado por pedido_id para hacer joins (documento_de_ventas_id)
+    facturas_integrado: ${silver_catalog}.sap_integration.detalle_facturas
+    maestro_pedidos: ${silver_catalog}.cbc_master.maestro_pedidos_${country_cd}
+    maestro_facturacion_enriched: ${silver_catalog}.facturacion.maestro_facturacion_stage_${country_cd}
+    maestro_pedidos_ampliado: ${silver_catalog}.cbc_master.maestro_pedidos_ampliado_${country_cd}
+    # Esta tabla cla facturación del último proceso para los países y sociedades habilitadas, con columnas enriquecidas.
+    maestro_facturacion_explosionado: ${silver_catalog}.facturacion.maestro_facturacion_stage_explosionado_${country_cd}
+    # Esta tabla contiene la facturación del último proceso para los países y sociedades habilitadas, con una fila por cada material en la factura
+    maestro_facturacion_latest: ${silver_catalog}.cbc_master.maestro_facturacion_latest_${country_cd}
+    # Esta tabla contiene el histórico de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_facturacion_latest_rls: ${silver_catalog}.cbc_master_rls.maestro_facturacion_latest_${country_cd}_rls
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_cliente_rls: ${silver_catalog}.cbc_master_rls.maestro_clientes_unicos_rls
+    # Esta tabla contiene la vista RLS de clientes (no está por país)
+    maestro_materiales_rls: ${silver_catalog}.cbc_master_rls.maestro_material_rls
+    # Esta tabla es una unión del maestro de materiales y la matriz de accesos comercial / se usa entregar una vista rls de materiales #
+    vw_materials_sid: ${silver_catalog}.cbc_master.vw_materials_sid
+    maestro_pedidos_rls: ${silver_catalog}.cbc_master_rls.maestro_pedidos_${country_cd}_rls
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_facturacion_latest_consolidado: ${silver_catalog}.cbc_master.maestro_facturacion_latest
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_facturacion_latest_consolidado_rls: ${silver_catalog}.cbc_master_rls.maestro_facturacion_latest_rls
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_pedidos_consolidado: ${silver_catalog}.cbc_master.maestro_pedidos
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    maestro_pedidos_consolidado_rls: ${silver_catalog}.cbc_master_rls.maestro_pedidos_rls
+    # Esta tabla contiene la vista RLS de toda la facturación con solo el último registro de la factura, por cada material explosionado.
+    segmentacion_digital: commercial_prd.pepsichat_private.segmentacion_digital
+    # Esta tabla contiene información de la segmentacion digital de los clientes calculado por ciencia de datos.
+    maestro_regalias: ${silver_catalog}.cbc_master.maestro_regalias_${country_cd}
+    maestro_regalias_consolidado: ${silver_catalog}.cbc_master.maestro_regalias
+    maestro_regalias_rls: ${silver_catalog}.cbc_master.maestro_regalias_${country_cd}_rls
+    historico_precios_agrupados: ${silver_catalog}.facturacion.historico_precios_agrupados_${country_cd}
+    # Esta tabla contiene un historico agrupado de precios por año, mes, organizacion de ventas, oficina de ventas, y material
+    znmvar_resventa: ${silver_catalog}.sap_integration.znmvar_resventa
+    maestro_objetivos: ${silver_catalog}.cbc_master.maestro_objetivos
+    # Esta tabla contiene los objetivos que provienen de la tabla 2061 de SAP reemplazando la antigua fact_objetivos de sypnase
+    # Esta tabla contiene la info base del equipo frio
+    equipo_frio_base: ${silver_catalog}.equipo_frio.equipo_frio_base
+    # Esta tabla contiene los criterios cargados en un excel.
+    equipo_frio_criterios: ${silver_catalog}.equipo_frio.criterios_rn
+    # Esta tabla contiene los indicadores rojo mas negro.
+    equipo_frio_indicadores_rn: ${silver_catalog}.equipo_frio.indicadores_rn
+    # Esta tabla contiene los indicadores de venta cajas.
+    equipo_frio_venta_cajas_rn: ${silver_catalog}.equipo_frio.venta_cajas_rn
+      # Esta tabla contiene los indicadores rojo mas negro. cierre de mes
+    equipo_frio_indicadores_rn_cierre: ${silver_catalog}.equipo_frio.indicadores_rn_cierre
+    # Esta tabla contiene los indicadores de venta cajas.  cierre de mes
+    equipo_frio_venta_cajas_rn_cierre: ${silver_catalog}.equipo_frio.venta_cajas_rn_cierre
+    # Esta tabla contiene los criterios wellingtong y deja un preliminar
+    equipo_frio_wellington_file: ${silver_catalog}.equipo_frio.wellington_pre
+    # Esta tabla contiene los criterios wellingtong
+    equipo_frio_wellington: ${silver_catalog}.equipo_frio.wellington
+    # Esta tabla contiene calculo de los semaforos
+    equipo_frio_calculo_semafo: ${silver_catalog}.equipo_frio.semaforo_equipo_frio
+    # Esta tabla contiene calculo de los semaforos de cierre de mes
+    equipo_frio_calculo_semafo_cierre: ${silver_catalog}.equipo_frio.semaforo_equipo_frio_cierre
+    # Esta tabla contiene la actualizacion de equipo frio
+    equipo_frio_actualizacion: ${silver_catalog}.cbc_master.equipo_frio_latest
+    # guarda los movimientos de coolers
+    equipo_frio_movimientos: ${silver_catalog}.equipo_frio.movimientos_equipo_frio
+    # esta tabla tiene historico de movimientos coolers
+    mov_equipo_frio: commercial_prd.equipo_frio_public.historico_movimiento_coolers
+    # esta tabla contiene la foto del dia equipo frio base
+    equipo_frio_base_latest: ${silver_catalog}.equipo_frio.equipo_frio_base_latest
+    # esta tabla contiene la foto del dia wellington
+    equipo_frio_wellington_latest: ${silver_catalog}.equipo_frio.wellington_latest
+    # esta tabla contiene la foto del dia wellington pre del dia
+    equipo_frio_wellington_pre_latest: ${silver_catalog}.equipo_frio.wellington_pre_latest
+    # Tablas de client profiling
+    client_profiling: integrations_${env}.capullo_private.client_profiling
+    client_profiling_temporal: integrations_${env}.capullo_private.client_profiling_temporal
+    clients_profiling_filters_configurations: integrations_${env}.capullo_private.clients_profiling_filters_configurations
+    batallas_centralizado: integrations_${env}.m5_digital.batallas_centralizado_${country_cd}
+    batallas_centralizado_historico: integrations_${env}.m5_digital.batallas_centralizado_historico_${country_cd}
+
+pedido_sugerido_table:
+  recos_focus: ${commercial_catalog}.pedido_sugerido_public.modout_strategic_daily_workflow_performance
+
+mongo_table:
+  loyalty:
+    loyalty_points: ${integrations_catalog}.m5_digital.loyalty_points
+    loyalty_points_redeem: ${integrations_catalog}.m5_digital.loyalty_points_redeem
+    loyalty_terms_conditions: ${integrations_catalog}.m5_digital.loyalty_terms_conditions
+    loyalty_bonus_client: ${integrations_catalog}.m5_digital.loyalty_bonus_client
+    loyalty_bonus_rules: ${integrations_catalog}.m5_digital.loyalty_bonus_rules
+    challenges: integrations_${env}.m5_digital.mongo_loyalty_challenges
+    pre_order_history: ${integrations_catalog}.m5_digital.mongo_pre_order_history_loyalty
+    log_order_status_transaction: ${integrations_catalog}.m5_digital.mongo_log_order_status_transaction
+  orders:
+    # This pre-order-history is the copy of mongo but only the registers that are linked with loyalty as a bonus
+    pre_order_history: ${integrations_catalog}.m5_digital.mongo_orders_pre_order_history
+  backoffice:
+    atomic_task_coverage: integrations_${env}.capullo_private.mongo_capullo_atomic_task_coverage
+    atomic_task: integrations_${env}.capullo_private.mongo_capullo_atomic_task
+    client_profiling: integrations_${env}.capullo_private.mongo_capullo_client_profiling
+    challenge_config: integrations_${env}.capullo_private.mongo_capullo_challenge_config
+    battles: mongo_sync_${dls.env}.mongo_backoffice.battles
+  delivery:
+    order_delivery: ${integrations_catalog}.capullo_entrega.order_delivery
+    inventario_venta: ${integrations_catalog}.capullo_entrega.despacho_dinamico_inventario_venta
+    visit: ${integrations_catalog}.capullo_entrega.visit
+  fintech:
+    credit_store_client: ${integrations_catalog}.m5_digital.credit_store_client
+  data_master:
+    client_profiling : mongo_sync_${dls.env}.mongo_data_master.client_profiling
+
+capullo_catalog: integrations_${dls.env}
+capullo:
+  tables:
+    active_routes_base: ${capullo_catalog}.capullo_private.rutas_activas_${country_cd}
+    # Esta tabla contiene datos de rutas de venta activas / se usa para almacenar y administrar datos de rutas de venta activas #
+    client_profiling_filtered: ${capullo_catalog}.capullo_private.client_profiling_filtered
+    # Esta tabla contiene datos de creación de perfiles cliente / se usa para la elaboración de perfiles de clientes #
+
+mongo_backoffice:
+  db: back-office
+  client_profiling: client-profiling
+  atomic_task: atomic_task
+  battles: battles
+
+commercial_catalog_env:
+  prd: prd
+
+commercial_catalog: commercial_${oc.select:commercial_catalog_env.${.env},'dev'}
+commercial:
+  tables:
+    maestro_indicadores_mes_actual: ${commercial_catalog}.cliente_public.maestro_indicadores_mes_actual
+    # Esta tabla contiene indicadores de empresa y digitales / se usa para realizar seguimiento y analizar indicadores de rendimiento a nivel de cliente #
+    products: ${commercial_catalog}.material_public.maestro_material_latest
+    # Esta tabla contiene información de SKUs de productos para consumo de CBC / se usa para almacenar detalle sobre SKU de productos #
+    products_extended: ${commercial_catalog}.material_public.maestro_material_ampliada
+    # Esta tabla contiene información sobre todos los materiales dentro de la organización / se usa para gestionar materiales dentro de la organización #
+    clients: ${commercial_catalog}.cliente_public.maestro_cliente_comercial_latest
+    # Esta tabla contiene información de atención comercial de CBC a clientes  / se usa para gestionar y analizar atención comercial a clientes #
+    clients_unique: ${commercial_catalog}.cliente_public.maestro_cliente_unificado
+    # Esta tabla contiene una combinación de "maestro_cliente" y "maestro_cliente_comercial" / se usa para gestionar información integral de clientes #
+    master_invoices: ${commercial_catalog}.facturacion_public.maestro_facturacion_explosionado
+    # Esta tabla contiene facturas emitidas por CBC de productos explosionados / se usa para armar un histórico de precios en base al maestro anterior
+    equipo_frio_resultado: ${commercial_catalog}.equipo_frio_private.equipo_frio_resultado
+    # Esta tabla contiene datos de rendimiento y estado de equipos de frio / se usa para analizar el rendimiento de los equipos de frío por cliente #
+    canasta_ideal: ${commercial_catalog}.pedido_sugerido_private.modout_canasta_ideal_gt
+    # Esta tabla contiene datos de recomendaciones de cesta ideal de clientes / se usa para almacenar datos relacionados con recomendaciones de canastas ideales #
+    suggested_order: ${commercial_catalog}.pedido_sugerido_private.modout_recos_api
+    # Esta tabla contiene datos de recomendaciones de productos para clientes / se usa para almacenar datos de recomendaciones de productos #
+    cold_machine_latest: ${commercial_catalog}.equipo_frio_public.maestro_equipo_frio_latest
+    # Esta tabla es una replica de "ZEF_CONSCARACEQFRIO" / se usa para analizar datos de equipos de frío #
+    equipo_frio_api_daily: ${commercial_catalog}.frio_perfecto_public.equipo_frio_api_daily
+    # Esta tabla contiene información sobre equipos de frío asignados a clientes / se usa para realizar seguimiento de estado y rendimiento equipos de frío #
+    vw_maestro_cliente: ${commercial_catalog}.cliente_public.vw_maestro_cliente_comercial_latest
+    # Esta tabla contiene / se usa para (Tabla obsoleta, será borrada)
+    pedidos_transaccional_header: commercial_prd.facturacion_public.pedidos_transaccional_header_unfiltered
+    # Pedidos real time, proviene de kafka
+    lista_visitas: ${commercial_catalog}.visitas_public.lista_visitas
+    # Listas de visitas, basicamente un casteo y rename de la dsd_vc_vl
+    lista_visitas_rls: ${commercial_catalog}.visitas_public_rls.lista_visitas_rls
+    visitas_mc1: ${commercial_catalog}.visitas_private.visitas_mc1
+    visitas_capullo: ${commercial_catalog}.visitas_private.visitas_capullo
+    visitas_powerstreet: ${commercial_catalog}.visitas_private.visitas_powerstreet
+
+    maestro_visitas: ${commercial_catalog}.visitas_public.maestro_visitas
+    # Visitas efectuadas en real-time, proviene de kafka
+    facturacion_b2b: commercial_prd.pepsichat_private.maestro_facturacion_eb2b
+    # Maestro de facturación de pepsichat, se necesita para la clasificación de villanos
+    tasa_cambio: commercial_prd.precios_public.divisa_tasa_cambio_diario_expandido
+    # Tabla con la conversión de divisas, para convertir a USD
+    matriz_acceso_commercial: ${commercial_catalog}.estructura_comercial_public.matriz_acceso_comercial
+    ejecutivo_ventas_emergente: ${commercial_catalog}.estructura_comercial_public.ejecutivo_de_ventas_emergentes
+    # Esta tabla se utiliza en ejecutivo de ventas emergentes.
+    matriz_acceso_commercial_pais_completo_rls: ${commercial_catalog}.estructura_comercial_public_rls.matriz_acceso_comercial_pais_completo_rls
+    # Vista de la tabla que contiene la informacion sobre la matriz de acceso comercial - pais
+    matriz_acceso_commercial_pais_completo: ${commercial_catalog}.estructura_comercial_public.matriz_acceso_comercial_pais_completo
+    # Esta tabla contiene la informacion sobre la matriz de acceso comercial - pais
+    matriz_acceso_commercial_rls: ${commercial_catalog}.estructura_comercial_public_rls.matriz_acceso_comercial_rls
+    # Vista de los accesos de usuarios
+    vw_volumen_desplazado: ${commercial_catalog}.facturacion_public.vw_volumen_desplazado
+    maestro_visitas_rls: ${commercial_catalog}.visitas_public_rls.maestro_visitas_rls
+
+    fin_de_dia: ${commercial_catalog}.herramientas_de_negocio_public.fin_de_dia
+    fin_de_dia_rls: ${commercial_catalog}.herramientas_de_negocio_public_rls.fin_de_dia_rls
+    fin_de_dia_entrega: ${commercial_catalog}.herramientas_de_negocio_public.fin_de_dia_entrega
+    fin_de_dia_entrega_rls: ${commercial_catalog}.herramientas_de_negocio_public_rls.fin_de_dia_entrega_rls
+    inicio_dia_y_sincronizaciones: ${commercial_catalog}.herramientas_de_negocio_public.inicio_dia_y_sincronizaciones
+    inicio_dia_y_sincronizaciones_rls: ${commercial_catalog}.herramientas_de_negocio_public_rls.inicio_dia_y_sincronizaciones_rls
+    fin_de_verificacion: ${commercial_catalog}.herramientas_de_negocio_public.fin_de_verificacion
+    fin_de_verificacion_rls: ${commercial_catalog}.herramientas_de_negocio_public_rls.fin_de_verificacion_rls
+
+    ruta_asignada_codigo_vendedor: ${commercial_catalog}.estructura_comercial_public.ruta_asignada_codigo_vendedor
+    ejecutivo_ventas_nombre: ${commercial_catalog}.estructura_comercial_public.ejecutivo_de_ventas_nombre
+    ejecutivo_ventas_nombre_ampliado: ${commercial_catalog}.estructura_comercial_public.ejecutivo_de_ventas_nombre_ampliado
+    matriz_acceso_comercial_ruta_id_rls: ${commercial_catalog}.estructura_comercial_public_rls.matriz_acceso_comercial_ruta_id_rls
+    ejecutivo_ventas_nombre_rls: ${commercial_catalog}.estructura_comercial_public_rls.ejecutivo_de_ventas_nombre_rls
+    ejecutivo_ventas_nombre_latest: ${commercial_catalog}.estructura_comercial_public.ejecutivo_de_ventas_nombre_latest
+    ejecutivo_ventas_nombre_latest_rls: ${commercial_catalog}.estructura_comercial_public_rls.ejecutivo_de_ventas_nombre_latest_rls
+    ruta_asignada_codigo_vendedor_latest: ${commercial_catalog}.estructura_comercial_public.ruta_asignada_codigo_vendedor_latest
+
+operations_catalog_env:
+  prd: prd
+
+operations_catalog: operations_${oc.select:operations_catalog_env.${.env},'dev'}
+operations:
+  tables:
+    maestro_clientes_visitas_entrega_rls: operations_prd.cliente_public_rls.maestro_clientes_visitas_entrega_rls
+    fin_de_dia: ${operations_catalog}.entrega_public.fin_de_dia
+    fin_de_dia_rls: ${operations_catalog}.entrega_public_rls.fin_de_dia_rls
+    fin_de_dia_entrega: ${operations_catalog}.entrega_public.fin_de_dia_entrega
+    fin_de_dia_entrega_rls: ${operations_catalog}.entrega_public_rls.fin_de_dia_entrega_rls
+    inicio_dia_y_sincronizaciones: ${operations_catalog}.entrega_public.inicio_dia_y_sincronizaciones
+    inicio_dia_y_sincronizaciones_rls: ${operations_catalog}.entrega_public_rls.inicio_dia_y_sincronizaciones_rls
+    fin_de_verificacion: ${operations_catalog}.entrega_public.fin_de_verificacion
+    fin_de_verificacion_rls: ${operations_catalog}.entrega_public_rls.fin_de_verificacion_rls
+
+bronze_catalog: bronze_${dls.env}
+bronze:
+  tables:
+    segmentos_creditos: ${bronze_catalog}.capullo.segmentos_creditos
+    config_impuestos: ${bronze_catalog}.capullo.config_impuestos
+    config_motivos: ${bronze_catalog}.capullo.config_motivos
+    config_pais: ${bronze_catalog}.capullo.config_pais
+    y2086: ${bronze_catalog}.sap_integration.y2086
+    y2061: ${bronze_catalog}.sap_integration.y2061
+    y1922: ${bronze_catalog}.sap_integration.y1922
+    zdsd_regalias: ${bronze_catalog}.sap_integration.zdsd_regalias
+    znmvar_resventa: ${bronze_catalog}.sap_integration.znmvar_resventa
+    carga_manual: ${bronze_catalog}.equipo_frio.manual_cold_machine
+    dsd_vc_vl: ${bronze_catalog}.sap_integration.dsd_vc_vl
+
+mongo_suffix:
+  dev: -digital
+  qa: -digital
+
+mongo_di:
+  db: data-integration${oc.select:mongo_suffix.${env},''}
+  suggested_order: suggested-order
+  client_price: client-price
+  discount_promotions: discount-promotion
+  agencies: agencies
+  portfolio: portfolio
+  portfolio_suggested: portfolio-suggested
+  portfolio_b2b: portfolio-b2b
+  portfolio_b2c: portfolio-b2c
+  discount: exclusive-discount
+  sku_client_onpremise: sku-client-onpremise
+  visit_list: visit_list
+  item_group_config: item-group-config
+  order_reason_config: order-reason-config
+  reason_config: reason-config
+  credits: client-credits
+  filters_configurations: filters-configurations
+  portfolio_country: portfolio-country
+  invoices: invoices
+  derivation: derivation
+  distribution_derivation: distribution-derivation
+  customer_tickets: customer-tickets
+  corporate_accounts: corporate-accounts
+  cold_machine: cold-machine
+  batallas_asignadas: battles-assigned
+
+mongo_ca:
+  db: commercial-activities${oc.select:mongo_suffix.${env},''}
+  ads: ads
+  ads_clients: ads-clients
+  bonus: bonus
+
+mongo_care:
+  db: care${oc.select:mongo_suffix.${env},''}
+  corporate_accounts: corporate-accounts
+  customer_tickets: customer-tickets
+
+mappings:
+  mongo:
+    data-master-digital: data-master
+    data-integration-digital: data-integration
+    commercial-activities-digital: commercial-activities
+    loyalty-digital: loyalty
+    orders-digital: orders
+
+mongo_lo:
+  db: loyalty${oc.select:mongo_suffix.${env},''}
+  loyalty_points: loyalty-points
+  loyalty_points_rules: loyalty-points-rules
+  loyalty_points_redeem: loyalty-points-redeem
+  loyalty_terms_conditions: loyalty-terms-conditions-log
+  loyalty_members: loyalty-members
+  loyalty_bonus_rules: loyalty-bonus-rules
+  loyalty_bonus_client: loyalty-bonus-client
+  challenges: challenges
+  challenges_config: challenges-config
+  log_order_status_transaction: log-order-status-transaction
+
+mongo_dm:
+  db: data-master${oc.select:mongo_suffix.${env},''}
+  data_client_dummy: data-client-dummy
+  employees: employee-info
+  enrollment: data-enrollment
+  delivery_date: delivery-date-complement
+  battle_regions: battle-regions
+  list_data: list-data
+  phones_blacklist: login-black-list-otp
+  maestro_clientes: data-client
+  maestro_materiales: data-materials
+  maestro_materiales_bloqueo: data-materials-block
+  phones: contact-phones
+  maestro_rutas: data-route
+  client_profiling: client-profiling
+  
+mongo_commercial:
+  db: commercial-activities${oc.select:mongo_suffix.${env},''}
+  commercial_activities: challenges-config
+
+mongo_or:
+  db: orders${oc.select:mongo_suffix.${env},''}
+  bonus: ideal-basket
+  pre_order_history: pre-order-history
+
+mongo:
+  max_batch_size: 512
+  operation_type: update
+  default_id: _id
+
+mongo_sync:
+  db: data-master${oc.select:mongo_suffix.${env},''}
+  data_enrollment: ${mongo_catalog}.mongo_data_master.data_enrollment
+  data_integration_contact_phone: ${integrations_catalog}.mongo_sync.data_integration_contact_phone
+
+mongo_delivery:
+  db: delivery
+  order_delivery: order-delivery
+  visit: visit
+
+mongo_financial:
+  db: financial
+  credit_store: credit-store-client
+
+ad_b2c:
+  api:
+    url: "https://graph.microsoft.com/v1.0"
+    endpoint_users: /users
+  att:
+    id: id
+    employee_display_name: displayName
+
+notification:
+  success:
+    title: JOB SUCCEEDED!
+    msg: This job execution was successful! Please check the logs for more details
+    color: 00FF00
+    status: SUCCESS
+  fail:
+    title: JOB FAILED!
+    msg: This job execution failed! Please check the logs for more details
+    color: red
+    status: FAIL
+
+countries:
+  AR:
+    alias: A
+    active: False
+  EC:
+    alias: E
+    active: true
+  GT:
+    alias: G
+    active: true
+  HN:
+    alias: H
+    active: true
+  JM:
+    alias: J
+    active: true
+  NI:
+    alias: "N"
+    active: true
+  PR:
+    alias: P
+    active: true
+  PE:
+    alias: R
+    active: true
+  SV:
+    alias: S
+    active: true
+
+etl:
+  portfolio_suggested:
+    primary_keys:
+      core_portfolio_b2b:
+        - sku
+        - country
+        - external_id
+        - client_id
+
+quality_assurance:
+  quarantine:
+    prefix: "quarantine"
+
+en_countries: ["JM"]
+
+min_updated_at:
+max_updated_at:
+read_all_records: false
+
+external_integrations:
+  tables:
+  fact_ecc: bw_migracion_prd.bronze.tbl_sd_2lis_13_vditm
+  fact_hana: bronze_prd.sap_s4hana.tbl_sd_2lis_13_vditm
+  pedidos_ecc: bw_migracion_prd.bronze.tbl_sd_2lis_11_vaitm
+  pedidos_hana: bronze_prd.sap_s4hana.tbl_sd_2lis_11_vaitm
+
+facturacion_days_range: 1
+facturacion_min_date_str:
+facturacion_full_run:
+
+documentos_regalias:
+  - Z08F
+  - Z04
+  - Z04D
+  - Z08N
+  - AZ04
+  - Z08D
+  - Z08
+  - AZ08
+  - Z04L
+  - Z04I
+
+blocked_material_counties:
+  - JM
+
+#------------------------------------
+# CONFIGURACION MASTER_TABLE
+#------------------------------------
+default_date_format: "%Y-%m-%d"
+min_date_str: ""
+max_date_str: ""
+
+lista_sociedades_comercial: ['G001', 'S003', 'N001', 'H001', 'E001', 'R001', 'R002', 'R003', 'J001', 'J002', 'P002']
+lista_motivos_pedido_digital: ['YAL', 'ONE', 'YOP', 'OCD']
+lista_motivos_telsell_derivacion: ['FAC', 'DER']
+lista_motivos_pepsichat_derivacion: ['OCD']
+lista_sociedades_pedido_sugerido: ['G001', 'E001', 'S003', 'R002', 'R003', 'N001', 'H001']
+lista_paises_pedido_sugerido: ['gt', 'ec', 'sv', 'pe', 'ni', 'hn']
+
+# Listas indicadores
+
+# compuestos facturacion historico y mdi historico
+
+lista_indicadores_facturacion_compuestos:
+  cajas_por_pedido:
+    - cajas_fisicas_val
+    - pedidos_val
+  cajas_por_pedido_digital:
+    - cajas_fisicas_digital_val
+    - pedidos_digital_val
+  cajas_por_pedido_no_digital:
+    - cajas_fisicas_no_digital_val
+    - pedidos_no_digital_val
+  facturacion_por_pedido:
+    - facturacion_neta_sin_impuesto_val
+    - pedidos_val
+  facturacion_por_pedido_digital:
+    - facturacion_neta_sin_impuesto_digital_val
+    - pedidos_digital_val
+  facturacion_por_pedido_no_digital:
+    - facturacion_neta_sin_impuesto_no_digital_val
+    - pedidos_no_digital_val
+  cajas_por_entrega:
+    - cajas_fisicas_val
+    - entregas_val
+  cajas_por_entrega_digital:
+    - cajas_fisicas_digital_val
+    - entregas_digital_val
+  cajas_por_entrega_no_digital:
+    - cajas_fisicas_no_digital_val
+    - entregas_no_digital_val
+  facturacion_por_entrega:
+    - facturacion_neta_sin_impuesto_val
+    - entregas_val
+  facturacion_por_entrega_digital:
+    - facturacion_neta_sin_impuesto_digital_val
+    - entregas_digital_val
+  facturacion_por_entrega_no_digital:
+    - facturacion_neta_sin_impuesto_no_digital_val
+    - entregas_no_digital_val
+  materiales_por_pedido:
+    - conteo_materiales
+    - pedidos_val
+  materiales_por_pedido_digital:
+    - conteo_materiales_digital
+    - pedidos_digital_val
+  materiales_por_pedido_no_digital:
+    - conteo_materiales_no_digital
+    - pedidos_no_digital_val
+
+# This key outlines the primary values considered for various columns within the materials dataframe across countries (GT, EC, SV, and PE).
+# The selection process of the values involved grouping by the different columns, summing the net billing without tax, and choosing those generating the highest net billing per country.
+# To incorporate additional indicators, simply expand this configuration by appending new entries.
+portafolio:
+  marca:
+    - columna: "material_marca_txt"
+      filtro:
+        - "PEPSI"
+        - "SEVEN UP"
+        - "GATORADE"
+        - "PETIT"
+        - "LIPTON"
+        - "CORONA"
+        - "AMP"
+
+  categoria:
+    - columna: "material_categoria_txt"
+      filtro:
+        - "CARBONATADAS"
+        - "CERVEZA"
+        - "ENERGIZANTES"
+        - "AGUA PURA"
+        - "ISOTONICOS"
+        - "ABARROTES"
+        - "AGUA CON GAS"
+        - "TE"
+        - "STILL DRINKS"
+        - "BEBIDAS EN POLVO"
+        - "NECTARES"
+        - "JUGOS"
+        - "BEBIDAS CAFE"
+        - "GALLETAS"
+        - "LICOR"
+
+  negocio:
+    - columna: "material_negocio_txt"
+      filtro:
+        - "ALCOHOLICAS"
+        - "NO ALCOHOLICAS"
+        - "ALIMENTOS"
+        - "NO BEBIDAS"
+        - "PROMOCIONAL"
+
+  empaque:
+    - columna: "material_empaque_txt"
+      filtro:
+        - "NO RETORNABLE"
+        - "RETORNABLE"
+        - "BAG IN BOX"
+
+  franquicia:
+    - columna: "franquicia_txt"
+      filtro:
+        - "PEPSICO"
+        - "OTROS"
+        - "BELIV"
+        - "BIA"
+
+  envase:
+    - columna: "material_envase_txt"
+      filtro:
+       - "PET"
+       - "GNRB"
+       - "LATA"
+       - "GRB"
+       - "TETRA"
+       - "PET SCAP"
+       - "RECO"
+       - "PRB"
+
+  segmento:
+    - columna: "material_segmento_txt"
+      filtro:
+        - "SINGLE SERVE"
+        - "MULTI-SERVE"
+        - "BAG IN BOX"
+        - "NO BEBIDAS"
+
+  volumen:
+    - columna: "material_volumen_txt"
+      filtro:
+        - "24 PACK"
+        - "12 PACK"
+        - "6 PACK"
+
+# ------------------------------------
+# CONFIGURACIÓN API SIGO C4C
+# ------------------------------------
+keyvault_configuration:
+  dev: 'akv0core0${env}'
+  qa: 'cap0akv0dev'
+  prd: 'akv0sec0${env}'
+
+keyvault: ${oc.select:keyvault_configuration.${env},''}
+
+api_sigo:
+  # Toca modificar esto si luego dicen que la url o cookie es distinta según ambiente, dicho sea el caso diré que F
+  read_all_records: false
+  historical_load_months: 7
+
+  active_countries:
+    - "Guatemala"
+    - "Ecuador"
+    - "El Salvador"
+    - "Perú"
+    - "Honduras"
+    - "Puerto Rico"
+    - "Jamaica"
+    - "Nicaragua"
+
+  bronze_tables:
+    corporate_accounts: ${bronze_catalog}.sigo_raw.corporate_accounts
+    tickets: ${bronze_catalog}.sigo_raw.tickets
+    ticket_comments: ${bronze_catalog}.sigo_raw.ticket_comments
+    request_party_users: ${bronze_catalog}.sigo_raw.request_party_users
+    surveys: ${bronze_catalog}.sigo_raw.surveys
+
+  # Si algún endpoint no tiene fecha de creación usar la de modificación.
+  partition_config_silver:
+    corporate_accounts:
+      source_date_column: "fecha_creacion"
+    tickets:
+      source_date_column: "fecha_creacion"
+    ticket_comments:
+      source_date_column: "fecha_creacion_registro"
+    request_party_users:
+      source_date_column: "fecha_modificacion"
+    surveys:
+      source_date_column: "fecha_modificacion"
+
+  base_url: "https://my346680.crm.ondemand.com/sap/c4c/odata/v1/c4codataapi"
+  cookie: "sap-usercontext=sap-client=021"
+  secrets:
+    # Estos valores se deben mantener en el Azure Keyvault o como crean los devops que es más seguro
+    username: "SIGO-CARE-USERNAME"
+    password: "SIGO-CARE-PASSWORD"
+
+  # Editar acá si al día de mañana piden un nuevo endpoint
+  # La idea es manejar un path, los campos a seleeccionar, donde escribire, y que campo llave será con el que haga el upsert
+  # Esta de esta forma y no con el usual silver.catalog porque la idea es manejar un flujo que hace lo mismo pero que varia solo en los parametros
+  endpoints:
+    corporate_accounts:
+      path: "/CorporateAccountCollection"
+      select: "ObjectID,CountryCodeText,City,CustomerABCClassificationCodeText,FormattedPostalAddressDescription,Frequency_KUT,AccountID,Street,EntityLastChangedOn,CreationOn,NormalisedPhone,Mobile,ExternalID"
+      target_table: "${silver_catalog}.sigo.corporate_accounts"
+      pk: "ObjectID"
+    tickets:
+      path: "/ServiceRequestCollection"
+      select: "ID,ObjectID,ServiceTermsServiceIssueName,IncidentCategoryName,ServiceRequestUserLifeCycleStatusCodeText,ServiceRequestUserLifeCycleStatusCode,ServicePriorityCodeText,OrigendelcasoText,BuyerMainContactPartyName,Name,CauseCategoryName,ObjectCategoryName,ProductID,SerialID,ProductDescription,RequestFinisheddatetimeContent,RequestCloseddatetimeContent,BuyerPartyID,EntityLastChangedOn,CreationDateTime,RequestInitialReceiptdatetimecontent,ClosingDate_KUT,SalesRoute_KUT,CreatedBy,ExecutionDate_KUT,ProductRecipientPartyName,LastChangeDateTime"
+      target_table: "${silver_catalog}.sigo.tickets"
+      pk: "ObjectID"
+    ticket_comments:
+      path: "/ServiceRequestTextCollectionCollection"
+      select: "ObjectID,TextCreatedOn,Text,CreatedBy,ParentObjectID,EntityLastChangedOn,CreatedOn"
+      target_table: "${silver_catalog}.sigo.ticket_comments"
+      pk: "ObjectID"
+    request_party_users:
+      path: "/ServiceRequestPartyCollection"
+      select: "RoleCode,Phone,ObjectID,ParentObjectID,EntityLastChangedOn,ETag"
+      target_table: "${silver_catalog}.sigo.request_party_users"
+      pk: "ObjectID"
+    surveys:
+      path: "/SurveyResponseCollection"
+      select: "ObjectID,BusinessTransactionDocumentUUID,ID,BusinessTransactionDocumentTypeCodeText,RepresentationBinaryObject,EntityLastChangedOn,LifeCycleStatusCodeText"
+      target_table: "${silver_catalog}.sigo.surveys"
+      pk: "ObjectID"
+      post_processing_function: "parse_survey_xml"
+      secrets:
+        username: "CARE-SURVEY-USERNAME"
+        password: "CARE-SURVEY-PASSWORD"
+  renaming_map:
+    CorporateAccountCollection:
+      ObjectID: object_id
+      AccountID: cuenta_id
+      CountryCodeText: pais_txt
+      City: ciudad
+      Street: calle
+      FormattedPostalAddressDescription: direccion_completa_txt
+      CustomerABCClassificationCodeText: clasificacion_cliente_txt
+      Frequency_KUT: frecuencia_kut
+      NormalisedPhone: telefono_normalizado
+      Mobile: movil
+      CreationOn: fecha_creacion
+      EntityLastChangedOn: fecha_modificacion
+      ExternalID: external_id
+    ServiceRequestCollection:
+      ID: ticket_id
+      ObjectID: object_id
+      CreatedBy: autor_ticket
+      Name: asunto_ticket
+      BuyerPartyID: cliente_id
+      BuyerMainContactPartyName: nombre_contacto_principal
+      ServiceRequestUserLifeCycleStatusCode: estado_ticket_cd
+      ServiceRequestUserLifeCycleStatusCodeText: estado_ticket_txt
+      ServicePriorityCodeText: prioridad_servicio_txt
+      IncidentCategoryName: categoria_incidente_txt
+      CauseCategoryName: categoria_causa_txt
+      ObjectCategoryName: categoria_objeto_txt
+      ServiceTermsServiceIssueName: problema_servicio_txt
+      OrigendelcasoText: origen_caso_txt
+      ProductID: producto_id
+      ProductDescription: producto_descripcion_txt
+      ProductRecipientPartyName: nombre_partido_destinatario_txt  
+      SerialID: serie_id
+      RequestInitialReceiptdatetimecontent: fecha_recepcion_inicial
+      RequestFinisheddatetimeContent: fecha_finalizacion_solicitud
+      RequestCloseddatetimeContent: fecha_cierre_solicitud
+      SalesRoute_KUT: ruta_venta_kut
+      ClosingDate_KUT: fecha_cierre_kut
+      ExecutionDate_KUT: fecha_ejecucion_kut
+      CreationDateTime: fecha_creacion
+      EntityLastChangedOn: fecha_modificacion
+      LastChangeDateTime: fecha_hora_ultima_modificacion
+    ServiceRequestTextCollectionCollection:
+      ObjectID: object_id
+      ParentObjectID: ticket_object_id
+      Text: comentario_txt
+      CreatedBy: creado_por_usuario
+      TextCreatedOn: fecha_creacion_comentario
+      CreatedOn: fecha_creacion_registro
+      EntityLastChangedOn: fecha_modificacion
+    ServiceRequestPartyCollection:
+      ObjectID: object_id
+      ParentObjectID: ticket_object_id
+      RoleCode: rol_participante_cd
+      Phone: telefono
+      EntityLastChangedOn: fecha_modificacion
+      ETag: etag
+    SurveyResponseCollection:
+      ObjectID: object_id
+      BusinessTransactionDocumentUUID: ticket_uuid
+      ID: survey_id
+      BusinessTransactionDocumentTypeCodeText: document_type_txt
+      RepresentationBinaryObject: representation_binary_object
+      EntityLastChangedOn: fecha_modificacion
+      LifeCycleStatusCodeText: status_txt
+
+### Amplitude
+# Para procesamiento incremental normal mantener en false
+reprocess_amplitud: false
+reprocess_amplitud_from_date: "2025-07-03"
+
+
+# Configuración para lat y lon de ECC y HANA
+sap_params:
+  coordinates:
+    ecc:
+      lat_code: "0000000848"
+      lon_code: "0000000847"
+    hana:
+      lat_code: ${sap_params.coordinates.hana.env.${env}.lat_code}
+      lon_code: ${sap_params.coordinates.hana.env.${env}.lon_code}
+      env:
+        dev:
+          lat_code: "0000001219"
+          lon_code: "0000001220"
+        qa:
+          lat_code: "0000001219"
+          lon_code: "0000001220"
+        prd:
+          lat_code: "0000001213"
+          lon_code: "0000001214"
+
+# inicio la declaracion de variables centralizado para EQUIPO FRIO
+cierre_mes: False
+analysis_day_format: '%Y-%m-%d'
+folder_rn_criterion: rn
+folder_manual_cold_machine: equipo_frio
+
+# este diccionario me indica si un pais usa un archivo de carga excel y las organizaciones con los que se filtra, para los indicadores rojo mas negro
+country_cold_machine:
+  gt: 
+    manuality: false
+    sales_org: ["GV01"]
+  ec: 
+    manuality: false
+    sales_org: ["EV01"]
+  jm: 
+    manuality: false
+    sales_org: []
+  sv: 
+    manuality: false
+    sales_org: ["SV01"]
+  pe: 
+    manuality: true
+    sales_org: ["RV01", "RV02", "RV03"]
+  ni: 
+    manuality: false
+    sales_org: ["NV01"]
+  hn: 
+    manuality: false
+    sales_org: ["HV01"]
+  pr: 
+    manuality: false
+    sales_org: []
+
+# categorias preliminares, que se hacen para el maestro de materiales
+lists:
+  category: [
+      "ISOTONICOS",
+      "BEBIDAS ALOE",
+      "TEQUILA",
+      "VINO",
+      "CERVEZAS",
+      "AGUA PURA",
+      "VODKA",
+      "AGUA SABORIZADA",
+      "JUGOS",
+      "RON",
+      "STILL DRINKS",
+      "ENERGIZANTES",
+      "TE",
+      "LICOR",
+      "BEBIDA LECHE",
+      "NECTARES",
+      "CARBONATADAS",
+      "AGUA CON GAS",
+      "JUGOS EN FRIO"
+  ]
+  criterios: [
+    "codigo_centralizado",
+    "exclusion_modelo",
+    "exclusion_cliente",
+    "exclusion_serie",
+    "exclusion_activo",
+    "exclusion_oficina",
+    "exclusion_ruta",
+    "exclusion_terminacion_ruta",
+    "exclusion_etiqueta",
+    "reactivado_serie",
+    "reactivado_modelo",
+    "reactivado_activo",
+    "metas_cajas_fisicas",
+    "base_oficinas_metas",
+    
+  ]
+
+# fin la declaracion de variables EQUIPO FRIO

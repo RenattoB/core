@@ -1,0 +1,18 @@
+data_master_employee_pks:
+  personal_id: personal_id
+data_master_employee_cols:
+  pais_cd: country
+  nombre_ejecutivo_ventas_txt: name
+  ruta_supervisor_id: supervisor_id
+  ruta_supervisor_txt: supervisor_name
+  rol_txt: role
+  organizacion_de_ventas_id: sales_org
+  oficina_de_ventas_id: sales_office
+  oficina_de_ventas_txt: office_name
+  fecha_inicio_dt: start_date
+  fecha_fin_dt: end_date
+data_master_employee_lits:
+  status: '''ACTIVE'''
+  source: '''SAP'''
+  assigned: 'FALSE'
+  update_date: current_date()

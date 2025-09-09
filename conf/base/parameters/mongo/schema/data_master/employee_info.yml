@@ -1,0 +1,65 @@
+employee_info:
+  - metadata: {}
+    name: _id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: country
+    nullable: true
+    type: string
+  - metadata: {}
+    name: personal_id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: name
+    nullable: true
+    type: string
+  - metadata: {}
+    name: supervisor_id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: supervisor_name
+    nullable: true
+    type: string
+  - metadata: {}
+    name: role
+    nullable: true
+    type: string
+  - metadata: {}
+    name: sales_org
+    nullable: true
+    type: string
+  - metadata: {}
+    name: sales_office
+    nullable: true
+    type: string
+  - metadata: {}
+    name: office_name
+    nullable: true
+    type: string
+  - metadata: {}
+    name: start_date
+    nullable: true
+    type: date
+  - metadata: {}
+    name: end_date
+    nullable: true
+    type: date
+  - metadata: {}
+    name: status
+    nullable: true
+    type: string
+  - metadata: {}
+    name: source
+    nullable: true
+    type: string
+  - metadata: {}
+    name: assigned
+    nullable: true
+    type: boolean
+  - metadata: {}
+    name: update_date
+    nullable: true
+    type: date

@@ -1,0 +1,507 @@
+amplitude_events:
+- metadata: {}
+  name: $insert_id
+  nullable: true
+  type: string
+- metadata: {}
+  name: $insert_key
+  nullable: true
+  type: string
+- metadata: {}
+  name: $schema
+  nullable: true
+  type: string
+- metadata: {}
+  name: adid
+  nullable: true
+  type: string
+- metadata: {}
+  name: amplitude_attribution_ids
+  nullable: true
+  type:
+    containsNull: true
+    elementType: string
+    type: array
+- metadata: {}
+  name: amplitude_event_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: amplitude_id
+  nullable: true
+  type: long
+- metadata: {}
+  name: app
+  nullable: true
+  type: long
+- metadata: {}
+  name: city
+  nullable: true
+  type: string
+- metadata: {}
+  name: client_event_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: client_upload_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: country
+  nullable: true
+  type: string
+- metadata: {}
+  name: data
+  nullable: true
+  type:
+    type: struct
+    fields:
+      - metadata: {}
+        name: path
+        nullable: true
+        type: string
+      - metadata: {}
+        name: user_properties_updated
+        nullable: true
+        type: boolean
+- metadata: {}
+  name: data_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_brand
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_carrier
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_family
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_id
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_manufacturer
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_model
+  nullable: true
+  type: string
+- metadata: {}
+  name: device_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: dma
+  nullable: true
+  type: string
+- metadata: {}
+  name: event_id
+  nullable: true
+  type: long
+- metadata: {}
+  name: event_properties
+  nullable: true
+  type:
+    type: struct
+    fields:
+      - metadata: {}
+        name: Amount
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Banner_Name
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Banner_Priority
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Banner_Type
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Brand_Name
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Case_Code
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Category
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Client_Code
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Country
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Currency
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Event_Time
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Free_Products
+        nullable: true
+        type:
+          containsNull: true
+          elementType: string
+          type: array
+      - metadata: {}
+        name: Free_Products_Amount
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Is_Web
+        nullable: true
+        type: boolean
+      - metadata: {}
+        name: Keyword
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Keyword_Search_Result
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Name
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Origin
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Otp_Code_Entered
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Otp_Success
+        nullable: true
+        type: boolean
+      - metadata: {}
+        name: Password_Success
+        nullable: true
+        type: boolean
+      - metadata: {}
+        name: Payment_Method
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Phone_Number
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Point_Products
+        nullable: true
+        type:
+          containsNull: true
+          elementType: string
+          type: array
+      - metadata: {}
+        name: Points_Spent
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Product_Name
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Product_Sku
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Quantity
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Quantity_Boxes
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Quantity_Units
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Sku
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Sku_List
+        nullable: true
+        type:
+          containsNull: true
+          elementType: string
+          type: array
+      - metadata: {}
+        name: Sku_Quantity
+        nullable: true
+        type: long
+      - metadata: {}
+        name: Source
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Tapped
+        nullable: true
+        type: boolean
+      - metadata: {}
+        name: Total_Amount
+        nullable: true
+        type: string
+      - metadata: {}
+        name: Total_Points_Earned
+        nullable: true
+        type: long
+      - metadata: {}
+        name: View
+        nullable: true
+        type: string
+      - metadata: {}
+        name: "[Amplitude] Page Counter"
+        nullable: true
+        type: long
+      - metadata: {}
+        name: "[Amplitude] Page Domain"
+        nullable: true
+        type: string
+      - metadata: {}
+        name: "[Amplitude] Page Location"
+        nullable: true
+        type: string
+      - metadata: {}
+        name: "[Amplitude] Page Path"
+        nullable: true
+        type: string
+      - metadata: {}
+        name: "[Amplitude] Page Title"
+        nullable: true
+        type: string
+      - metadata: {}
+        name: "[Amplitude] Page URL"
+        nullable: true
+        type: string
+      - metadata: {}
+        name: referrer
+        nullable: true
+        type: string
+      - metadata: {}
+        name: referring_domain
+        nullable: true
+        type: string
+      - metadata: {}
+        name: event_time
+        nullable: true
+        type: string
+- metadata: {}
+  name: event_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: event_type
+  nullable: true
+  type: string
+- metadata: {}
+  name: global_user_properties
+  nullable: true
+  type: string
+- metadata: {}
+  name: idfa
+  nullable: true
+  type: string
+- metadata: {}
+  name: ip_address
+  nullable: true
+  type: string
+- metadata: {}
+  name: is_attribution_event
+  nullable: true
+  type: string
+- metadata: {}
+  name: language
+  nullable: true
+  type: string
+- metadata: {}
+  name: library
+  nullable: true
+  type: string
+- metadata: {}
+  name: location_lat
+  nullable: true
+  type: double
+- metadata: {}
+  name: location_lng
+  nullable: true
+  type: double
+- metadata: {}
+  name: os_name
+  nullable: true
+  type: string
+- metadata: {}
+  name: os_version
+  nullable: true
+  type: string
+- metadata: {}
+  name: partner_id
+  nullable: true
+  type: string
+- metadata: {}
+  name: paying
+  nullable: true
+  type: string
+- metadata: {}
+  name: platform
+  nullable: true
+  type: string
+- metadata: {}
+  name: processed_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: region
+  nullable: true
+  type: string
+- metadata: {}
+  name: sample_rate
+  nullable: true
+  type: string
+- metadata: {}
+  name: server_received_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: server_upload_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: session_id
+  nullable: true
+  type: long
+- metadata: {}
+  name: source_id
+  nullable: true
+  type: string
+- metadata: {}
+  name: start_version
+  nullable: true
+  type: string
+- metadata: {}
+  name: user_creation_time
+  nullable: true
+  type: string
+- metadata: {}
+  name: user_id
+  nullable: true
+  type: string
+- metadata: {}
+  name: user_properties
+  nullable: true
+  type:
+    type: struct
+    fields:
+      - metadata: {}
+        name: initial_dclid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_fbclid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_gbraid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_gclid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_ko_click_id
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_li_fat_id
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_msclkid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_referrer
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_referring_domain
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_rtd_cid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_ttclid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_twclid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_campaign
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_content
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_id
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_medium
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_source
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_utm_term
+        nullable: true
+        type: string
+      - metadata: {}
+        name: initial_wbraid
+        nullable: true
+        type: string
+      - metadata: {}
+        name: referrer
+        nullable: true
+        type: string
+      - metadata: {}
+        name: referring_domain
+        nullable: true
+        type: string
+- metadata: {}
+  name: uuid
+  nullable: true
+  type: string
+- metadata: {}
+  name: version_name
+  nullable: true
+  type: string

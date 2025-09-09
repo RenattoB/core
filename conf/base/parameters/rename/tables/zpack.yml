@@ -1,0 +1,10 @@
+zpack:
+  EMPRESA: empresa_cd
+  SOURCE: fuente_cd
+  VKORG: organizacion_de_ventas_id
+  MATPRINC: material_principal_id
+  MATEQUIV: material_explosionado_id
+  QTYPRINC: unidades_por_combo_val
+  QTYEQUIV: unidades_por_caja_material_explosionado_val
+  SPLITAPO: split_logistica_flag
+  REGALIA: regalia_flag

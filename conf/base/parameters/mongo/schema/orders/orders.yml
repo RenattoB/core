@@ -1,0 +1,277 @@
+pre_order_history:
+  - metadata: {}
+    name: _id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: _class
+    nullable: true
+    type: string
+  - metadata: {}
+    name: bonification
+    nullable: true
+    type:
+      containsNull: true
+      elementType:
+        type: struct
+        fields:
+        - metadata: {}
+          name: discount
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: material
+          nullable: true
+          type: string
+        - metadata: {}
+          name: material_name
+          nullable: true
+          type: string
+        - metadata: {}
+          name: price
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: quantity
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: sales_unit
+          nullable: true
+          type: string
+        - metadata: {}
+          name: tax
+          nullable: true
+          type: integer
+      type: array
+  - metadata: {}
+    name: cell_phone
+    nullable: true
+    type: string
+  - metadata: {}
+    name: channel
+    nullable: true
+    type: string
+  - metadata: {}
+    name: client_id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: conditionsIn
+    nullable: true
+    type:
+      containsNull: true
+      elementType:
+        type: struct
+        fields:
+        - metadata: {}
+          name: exclusiveDiscount
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: manualDiscountCode
+          nullable: true
+          type: string
+      type: array
+  - metadata: {}
+    name: country
+    nullable: true
+    type: string
+  - metadata: {}
+    name: created_at
+    nullable: true
+    type: timestamp
+  - metadata: {}
+    name: currency
+    nullable: true
+    type: string
+  - metadata: {}
+    name: delivery_date
+    nullable: true
+    type: string
+  - metadata: {}
+    name: doc_type
+    nullable: true
+    type: string
+  - metadata: {}
+    name: invoice
+    nullable: true
+    type: string
+  - metadata: {}
+    name: items
+    nullable: true
+    type:
+      containsNull: true
+      elementType:
+        type: struct
+        fields:
+        - metadata: {}
+          name: discount
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: material
+          nullable: true
+          type: string
+        - metadata: {}
+          name: material_name
+          nullable: true
+          type: string
+        - metadata: {}
+          name: price
+          nullable: true
+          type: double
+        - metadata: {}
+          name: quantity
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: sales_unit
+          nullable: true
+          type: string
+        - metadata: {}
+          name: suggestedOrder
+          nullable: true
+          type: boolean
+        - metadata: {}
+          name: suggestedOrderOrigen
+          nullable: true
+          type: string
+        - metadata: {}
+          name: supply_center
+          nullable: true
+          type: string
+        - metadata: {}
+          name: tax
+          nullable: true
+          type: double
+      type: array
+  - metadata: {}
+    name: refused_items
+    nullable: true
+    type:
+      containsNull: true
+      elementType:
+        type: struct
+        fields:
+        - metadata: {}
+          name: discount
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: material
+          nullable: true
+          type: string
+        - metadata: {}
+          name: material_name
+          nullable: true
+          type: string
+        - metadata: {}
+          name: price
+          nullable: true
+          type: double
+        - metadata: {}
+          name: quantity
+          nullable: true
+          type: integer
+        - metadata: {}
+          name: sales_unit
+          nullable: true
+          type: string
+        - metadata: {}
+          name: suggestedOrder
+          nullable: true
+          type: boolean
+        - metadata: {}
+          name: suggestedOrderOrigen
+          nullable: true
+          type: string
+        - metadata: {}
+          name: supply_center
+          nullable: true
+          type: string
+        - metadata: {}
+          name: tax
+          nullable: true
+          type: double
+      type: array
+  - metadata: {}
+    name: message_unique_id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: name
+    nullable: true
+    type: string
+  - metadata: {}
+    name: name2
+    nullable: true
+    type: string
+  - metadata: {}
+    name: payment_condition
+    nullable: true
+    type: string
+  - metadata: {}
+    name: payment_method
+    nullable: true
+    type: string
+  - metadata: {}
+    name: phone_number
+    nullable: true
+    type: string
+  - metadata: {}
+    name: purchase_date
+    nullable: true
+    type: string
+  - metadata: {}
+    name: rejected_reason
+    nullable: true
+    type: string
+  - metadata: {}
+    name: route_id
+    nullable: true
+    type: integer
+  - metadata: {}
+    name: sales_document
+    nullable: true
+    type: string
+  - metadata: {}
+    name: sales_office
+    nullable: true
+    type: string
+  - metadata: {}
+    name: sales_org
+    nullable: true
+    type: string
+  - metadata: {}
+    name: status_date
+    nullable: true
+    type: timestamp
+  - metadata: {}
+    name: status_order
+    nullable: true
+    type: string
+  - metadata: {}
+    name: total_discount
+    nullable: true
+    type: integer
+  - metadata: {}
+    name: total_price
+    nullable: true
+    type: double
+  - metadata: {}
+    name: total_tax
+    nullable: true
+    type: double
+  - metadata: {}
+    name: transaction_id
+    nullable: true
+    type: string
+  - metadata: {}
+    name: updated_at
+    nullable: true
+    type: timestamp
+  - metadata: {}
+    name: loyalty_provider
+    nullable: true
+    type: string

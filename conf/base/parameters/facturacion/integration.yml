@@ -1,0 +1,45 @@
+# sociedades activas | array
+sociedades_activas:
+  - G001
+  - G003
+  - GB01
+  - S003
+  - S020
+  - E001
+  - EB01
+  - R001
+  - R002
+  - R003
+  - N001
+  - H001
+  - H002
+  - P002
+  - CPB1
+  - J001
+  - J002
+  - A001
+
+# paises activos | array
+paises_activos:
+  - GT
+  - SV
+  - EC
+  - PE
+  - NI
+  - HN
+  - PR
+  - JM
+  - AR
+
+paises_activos_regalias:
+  - GT
+  - SV
+  - EC
+  - PE
+  - NI
+  - HN
+  - PR
+  - JM
+
+paises_sin_maestro_cliente:
+  - AR
